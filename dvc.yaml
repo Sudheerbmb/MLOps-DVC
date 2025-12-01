@@ -1,0 +1,21 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    outs:
+      - data/raw/iris.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/raw/iris.csv
+      - params.yaml
+    outs:
+      - models/model.pkl
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - data/raw/iris.csv
+      - models/model.pkl
+    outs:
+      - metrics/metrics.json
